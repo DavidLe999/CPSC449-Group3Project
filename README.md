@@ -60,7 +60,7 @@
 | Member | Role | GitHub |
 |---|---|---|
 | <Name 1> | API Lead | @<username> |
-| <Name 2> | Database Lead | @<username> |
+| <STEVE DANG> | Database Lead | @<MaWon15> |
 | <Name 3> | Security & QA Lead | @<username> |
 | <Name 4> | Documentation & Scaling Lead | @<username> |
 
