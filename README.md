@@ -73,7 +73,7 @@
 - [ ] Input validation and one consistent JSON error format
 - [ ] Pagination on the movies list
 
-**<Name 2> — Database (Pack 2)**
+**<Steve Dang> — Database (Pack 2)**
 - [ ] MySQL schema (movies, seats, users, bookings) with relationships
 - [ ] Seed script with sample data
 - [ ] Booking endpoints with the seat-hold **transaction**
