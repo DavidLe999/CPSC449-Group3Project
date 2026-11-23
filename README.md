@@ -60,8 +60,8 @@
 | Member | Role | GitHub |
 |---|---|---|
 | <Name 1> | API Lead | @<username> |
-| <STEVE DANG> | Database Lead | @<MaWon15> |
-| <Name 3> | Security & QA Lead | @<username> |
+| <Name 2> | Database Lead | @<username> |
+| STEVE DANG | Security & QA Lead | @MaWon15 |
 | <Name 4> | Documentation & Scaling Lead | @<username> |
 
 ### Who works on what
@@ -79,7 +79,7 @@
 - [ ] Booking endpoints with the seat-hold **transaction**
 - [ ] Seat hold expiry
 
-**<Name 3> — Security & QA (Pack 3)**
+**<STEVE DANG> — Security & QA (Pack 3)**
 - [ ] Register and login
 - [ ] Salted password hashing
 - [ ] Roles (admin, customer) and ownership rules
