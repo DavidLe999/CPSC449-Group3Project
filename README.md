@@ -59,7 +59,7 @@
 ## Team
 | Member | Role | GitHub |
 |---|---|---|
-| <Name 1> | API Lead | @<username> |
+| David Le | API Lead | @DavidLe999 |
 | <Name 2> | Database Lead | @<username> |
 | STEVE DANG | Security & QA Lead | @MaWon15 |
 | <Name 4> | Documentation & Scaling Lead | @<username> |
