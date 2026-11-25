@@ -13,6 +13,7 @@ import os
 from dotenv import load_dotenv
 
 # Must run before any os.environ lookups below.
+# All value are read by os.environ.get()
 load_dotenv()
 
 
@@ -86,6 +87,8 @@ class TestConfig(BaseConfig):
 
 class ProdConfig(BaseConfig):
     # DEBUG must never be on in production: it exposes an interactive console.
+    # Why DEBUG = False? Because it is a security risk to have DEBUG = True in production. 
+    # It can expose sensitive information and make the application vulnerable to attacks.
     DEBUG = False
 
 
