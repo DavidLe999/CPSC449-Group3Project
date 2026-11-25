@@ -72,3 +72,16 @@ def _register_blueprints(app):
     from app.health.routes import health_bp
 
     app.register_blueprint(health_bp, url_prefix=f"{API_PREFIX}/health")
+
+# Why we have _check_secrets function: 
+# It is a security measure to ensure that the application does not start without 
+# essential secrets. The function checks for the presence of required settings 
+# like SECRET_KEY and JWT_SECRET, and raises a RuntimeError if any are missing or 
+# if JWT_SECRET is too short. This prevents the application from running in an insecure state, 
+# which could expose sensitive information or make it vulnerable to attacks.
+def _check_secrets(app):
+       missing = [k for k in ("SECRET_KEY", "JWT_SECRET") if not app.config.get(k)]
+       if missing:
+           raise RuntimeError(f"Missing required settings {missing}. Copy .env.example to .env and fill them in.")
+       if len(app.config["JWT_SECRET"]) < 32:
+           raise RuntimeError("JWT_SECRET must be at least 32 characters long.")

@@ -79,7 +79,7 @@
 - [ ] Booking endpoints with the seat-hold **transaction**
 - [ ] Seat hold expiry
 
-**<STEVE DANG> — Security & QA (Pack 3)**
+** STEVE DANG — Security & QA (Pack 3)**
 - [ ] Register and login
 - [ ] Salted password hashing
 - [ ] Roles (admin, customer) and ownership rules
