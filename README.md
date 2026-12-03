@@ -26,8 +26,8 @@
    Edit `.env` and set: `<DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, SECRET_KEY, ...>`
 5. Create and seed the database
    ```bash
-   <command to create schema>
-   <command to load sample data>
+   mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS ticketing_dev CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE IF NOT EXISTS ticketing_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+   python -m scripts.init_db
    ```
 6. Run the service
    ```bash
