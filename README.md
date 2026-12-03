@@ -60,7 +60,7 @@
 | Member | Role | GitHub |
 |---|---|---|
 | David Le | API Lead | @DavidLe999 |
-| <Name 2> | Database Lead | @<username> |
+| Ryen Arias | Database Lead | @RyenArias |
 | STEVE DANG | Security & QA Lead | @MaWon15 |
 | <Name 4> | Documentation & Scaling Lead | @<username> |
 
@@ -73,7 +73,7 @@
 - [ ] Input validation and one consistent JSON error format
 - [ ] Pagination on the movies list
 
-**<Name 2> — Database (Pack 2)**
+** Ryen Arias — Database (Pack 2)**
 - [ ] MySQL schema (movies, seats, users, bookings) with relationships
 - [ ] Seed script with sample data
 - [ ] Booking endpoints with the seat-hold **transaction**
