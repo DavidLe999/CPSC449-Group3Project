@@ -1,13 +1,3 @@
-"""MySQL access with PyMySQL (Week 6).
-
-- One connection per request, stored on flask.g and closed when the
-  request ends (never a module-level connection shared by every request).
-- Credentials come from app.config, which reads .env.
-- Autocommit is OFF: nothing is saved until commit(). Use transaction()
-  for any group of statements that must succeed or fail together.
-- Every connection runs in UTC so NOW() matches the stored DATETIMEs.
-"""
-
 import re
 from contextlib import contextmanager
 

@@ -80,10 +80,10 @@
 - [ ] Seat hold expiry
 
 ** STEVE DANG — Security & QA (Pack 3)**
-- [ ] Register and login
-- [ ] Salted password hashing
-- [ ] Roles (admin, customer) and ownership rules
-- [ ] Secrets in `.env`, plus `.env.example`
+- [x] Register and login
+- [x] Salted password hashing
+- [x] Roles (admin, customer) and ownership rules
+- [x] Secrets in `.env`, plus `.env.example`
 - [ ] pytest suite: success, validation failure, 401/403, with a separate test configuration
 
 **<Name 4> — Documentation & Scaling (Pack 4)**
