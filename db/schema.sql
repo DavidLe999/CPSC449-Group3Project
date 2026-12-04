@@ -56,6 +56,7 @@ CREATE TABLE showtimes (
     auditorium_id INT NOT NULL,
     starts_at DATETIME NOT NULL,
     price DECIMAL(10, 2) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (movie_id) REFERENCES movies(id),
     FOREIGN KEY (auditorium_id) REFERENCES auditoriums(id),
     CHECK (price > 0)
@@ -67,7 +68,7 @@ CREATE TABLE holds (
     user_id INT NOT NULL,
     showtime_id INT NOT NULL,
     status ENUM(
-        'active', 'converted', 'expired', 'released'
+        'active', 'confirmed', 'expired', 'released'
     ) NOT NULL DEFAULT 'active',
     expires_at DATETIME NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -102,7 +103,7 @@ CREATE TABLE tickets (
     showtime_id INT NOT NULL,
     seat_id INT NOT NULL,
     code VARCHAR(64) NOT NULL UNIQUE,
-    price_paid DECIMAL(10, 2) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
     purchased_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (order_id) REFERENCES orders(id),
     FOREIGN KEY (showtime_id) REFERENCES showtimes(id),
@@ -115,12 +116,12 @@ CREATE TABLE seat_claims (
     showtime_id INT NOT NULL,
     seat_id INT NOT NULL,
     hold_id INT NOT NULL,
-    order_id INT NULL,
+    ticket_id INT NULL,  -- NULL while held, set once sold
     PRIMARY KEY (showtime_id, seat_id),
     FOREIGN KEY (showtime_id) REFERENCES showtimes(id),
     FOREIGN KEY (seat_id) REFERENCES seats(id),
     FOREIGN KEY (hold_id) REFERENCES holds(id),
-    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (ticket_id) REFERENCES tickets(id),
     INDEX idx_claim_hold (hold_id),
-    INDEX idx_claim_order (order_id)
+    INDEX idx_claim_ticket (ticket_id)
 ) ENGINE=InnoDB;

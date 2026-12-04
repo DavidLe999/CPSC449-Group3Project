@@ -89,6 +89,27 @@ def transaction():
         raise
 
 
+def query(sql, args=None, one=False):
+    """Read rows as dicts; one=True returns the first row or None."""
+    with get_db().cursor() as cursor:
+        cursor.execute(sql, args)
+        return cursor.fetchone() if one else cursor.fetchall()
+
+
+def execute(sql, args=None):
+    """Run one write without committing; returns the cursor (lastrowid, rowcount)."""
+    with get_db().cursor() as cursor:
+        cursor.execute(sql, args)
+        return cursor
+
+
+def update(table, row_id, data):
+    """Update columns of one row and commit. table and the keys of data must come from code, never from input."""
+    columns = ", ".join(f"{column} = %s" for column in data)
+    with transaction() as cursor:
+        cursor.execute(f"UPDATE {table} SET {columns} WHERE id = %s", (*data.values(), row_id))
+
+
 def init_app(app):
     app.teardown_appcontext(close_db)
 
