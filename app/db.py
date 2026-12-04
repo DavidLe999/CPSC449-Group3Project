@@ -38,6 +38,25 @@ def get_db():
     return g.db
 
 
+def execute(sql, params=()):
+    """Execute a SQL statement without automatically committing."""
+    with get_db().cursor() as cursor:
+        cursor.execute(sql, params)
+        return cursor
+
+
+def query(sql, params=(), one=False):
+    """Retrieve one row or multiple rows from the database."""
+    with get_db().cursor() as cursor:
+        cursor.execute(sql, params)
+
+        if one:
+            return cursor.fetchone()
+
+        return cursor.fetchall()
+
+
+
 def close_db(exception=None):
     """Teardown hook: close the request's connection, if one was opened.
 
