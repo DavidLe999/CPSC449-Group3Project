@@ -80,11 +80,12 @@
 - [ ] Seat hold expiry
 
 ** STEVE DANG — Security & QA (Pack 3)**
-- [ ] Register and login
-- [ ] Salted password hashing
+- [ ] Register and login: `.gitignore`, `.env.example`, `config.py` 
+- [ ] Salted password hashing: `/app/auth.py`, `/app/errors.py`
 - [ ] Roles (admin, customer) and ownership rules
 - [ ] Secrets in `.env`, plus `.env.example`
-- [ ] pytest suite: success, validation failure, 401/403, with a separate test configuration
+- [ ] pytest suite: success, validation failure, 401/403, with a separate test configuration: 
+      all files in folder: `/tests`
 
 ** Brittany Chavez Avila — Documentation & Scaling (Pack 4)**
 - [ ] This README, tested on a clean machine
