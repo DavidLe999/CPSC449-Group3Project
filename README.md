@@ -66,7 +66,7 @@
 
 ### Who works on what
 
-**<Name 1> — API (Pack 1)**
+** David Le — API (Pack 1)**
 - [ ] Project skeleton: application factory, blueprints, `/api/v1` routes
 - [ ] Movies endpoints (full CRUD)
 - [ ] Seats endpoints (full CRUD)
