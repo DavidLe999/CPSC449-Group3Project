@@ -1,5 +1,5 @@
 """Application factory (Week 5): config, database teardown, error handlers, hooks, blueprints."""
-import os
+
 import time
 from datetime import datetime
 from decimal import Decimal
@@ -10,7 +10,7 @@ from flask.json.provider import DefaultJSONProvider
 
 from app import db, errors
 from app.email import build_sender
-from config import CONFIGS
+from config import get_config_class
 
 
 class JSONProvider(DefaultJSONProvider):
@@ -27,7 +27,7 @@ class JSONProvider(DefaultJSONProvider):
 
 def create_app(config_class=None):
     app = Flask(__name__)
-    app.config.from_object(config_class or CONFIGS[os.environ.get("APP_ENV", "development")])
+    app.config.from_object(config_class or get_config_class())
     if not app.config["SECRET_KEY"] or len(app.config["JWT_SECRET"] or "") < 32:
         raise RuntimeError("Set SECRET_KEY and a JWT_SECRET of 32+ characters in .env (see .env.example).")
 
