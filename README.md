@@ -62,7 +62,7 @@
 | David Le | API Lead | @DavidLe999 |
 | Ryen Arias | Database Lead | @RyenArias |
 | STEVE DANG | Security & QA Lead | @MaWon15 |
-| <Name 4> | Documentation & Scaling Lead | @<username> |
+| Brittany Chavez Avila | Documentation & Scaling Lead | @<username> |
 
 ### Who works on what
 
@@ -86,7 +86,7 @@
 - [ ] Secrets in `.env`, plus `.env.example`
 - [ ] pytest suite: success, validation failure, 401/403, with a separate test configuration
 
-**<Name 4> — Documentation & Scaling (Pack 4)**
+**Brittany Chavez Avila — Documentation & Scaling (Pack 4)**
 - [ ] This README, tested on a clean machine
 - [ ] Example curl requests for every endpoint
 - [ ] Scaling analysis
