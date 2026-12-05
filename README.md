@@ -140,7 +140,7 @@
 23. 10 people hold 1 seat -> 1 win, 9 get 409
    python -m pytest -k race -v
 
-24. Chạy toàn bộ Test
+24. Run all Tests (50/50)
    python -m pytest -q
 
 ## Project structure
