@@ -165,7 +165,7 @@ The suite contains 50 test cases. The expected result is `50 passed`; run the su
 
 ## System architecture
 
-![System Architecture](docs/Architecture.png)
+![System Architecture](docs/architecture.png)
 
 The application factory registers blueprints for authentication, users, movies, auditoriums, showtimes, holds, and orders. Each request opens a database connection when needed and closes it at teardown. The email service runs after the checkout transaction commits.
 
