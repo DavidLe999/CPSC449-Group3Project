@@ -165,12 +165,7 @@ The suite contains 50 test cases. The expected result is `50 passed`; run the su
 
 ## System architecture
 
-```mermaid
-flowchart LR
-    C[Client] -->|HTTP / JSON| A[Flask REST API /api/v1]
-    A -->|PyMySQL| D[(MySQL)]
-    A --> E[Email service]
-```
+![System Architecture](docs/architecture.png)
 
 The application factory registers blueprints for authentication, users, movies, auditoriums, showtimes, holds, and orders. Each request opens a database connection when needed and closes it at teardown. The email service runs after the checkout transaction commits.
 
@@ -188,24 +183,8 @@ The application factory registers blueprints for authentication, users, movies, 
 | `orders` | Purchases, totals, order and email statuses |
 | `tickets` | Individual tickets, codes, prices, and purchase times |
 
-```mermaid
-erDiagram
-    USERS ||--o{ HOLDS : creates
-    USERS ||--o{ ORDERS : purchases
-    MOVIES ||--o{ SHOWTIMES : screens
-    AUDITORIUMS ||--o{ SHOWTIMES : hosts
-    AUDITORIUMS ||--o{ SEATS : contains
-    SHOWTIMES ||--o{ HOLDS : has
-    SHOWTIMES ||--o{ ORDERS : has
-    SHOWTIMES ||--o{ TICKETS : has
-    SHOWTIMES ||--o{ SEAT_CLAIMS : has
-    SEATS ||--o{ SEAT_CLAIMS : claimed
-    SEATS ||--o{ TICKETS : assigned
-    HOLDS ||--o{ SEAT_CLAIMS : groups
-    HOLDS ||--o| ORDERS : converts_to
-    ORDERS ||--o{ TICKETS : contains
-    TICKETS o|--o{ SEAT_CLAIMS : references
-```
+
+![Entity Relationship Diagram](docs/erd.png)
 
 ### Seat reservation and checkout
 
